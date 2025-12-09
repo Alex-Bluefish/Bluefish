@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluefish | AI Marketing Platform on Google Cloud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --light-gray: #dadce0;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5 {
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+        
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .lead {
+            font-size: 1.25rem;
+        }
+        
+        .small {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 300;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 2rem;
+        }
+        
+        nav a {
+            color: var(--dark);
+            font-weight: 400;
+        }
+        
+        .cta-button {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: #0d62d9;
+            opacity: 1;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 8rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .hero h1 {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        /* Google Cloud Integration */
+        .integration {
+            background-color: var(--light);
+        }
+        
+        .integration-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .integration-header h2 {
+            display: inline-block;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .google-cloud-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+        
+        .google-cloud-badge i {
+            color: #4285F4;
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .integration-card {
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            background-color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .integration-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+        
+        .integration-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Platform Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background-color: var(--light);
+            padding: 6rem 0;
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                padding: 5rem 0;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                margin-top: 1.5rem;
+                width: 100%;
+            }
+            
+            nav ul {
+                justify-content: space-between;
+            }
+            
+            nav li {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-fish logo-icon"></i>
+                Bluefish
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#integration">Google Cloud Integration</a></li>
+                    <li><a href="#features">Platform Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="cta-button">Request Demo</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>The Leading AI Marketing Platform for the Fortune 500</h1>
+            <p class="lead">Bluefish helps enterprises gain visibility and influence over brand performance across all major AI platforms. Built on Google Cloud for enterprise-scale security and intelligence.</p>
+            <a href="#integration" class="cta-button">Explore Google Cloud Integration</a>
+        </div>
+    </section>
+
+    <!-- Google Cloud Integration -->
+    <section id="integration" class="integration">
+        <div class="container">
+            <div class="integration-header">
+                <div class="google-cloud-badge">
+                    <i class="fab fa-google"></i>
+                    <h3>Powered by Google Cloud</h3>
+                </div>
+                <h2>Seamless Google Cloud Integration</h2>
+                <p>Bluefish leverages Google Cloud's enterprise-grade infrastructure to deliver scalable, secure, and intelligent AI marketing solutions.</p>
+            </div>
+            
+            <div class="integration-grid">
+                <div class="integration-card">
+                    <i class="fas fa-database"></i>
+                    <h3>BigQuery</h3>
+                    <p>Processes and analyzes large volumes of real-time brand and audience data from AI platforms, enabling predictive insights and trend detection.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Vertex AI</h3>
+                    <p>Enhances Bluefish's proprietary AI models for natural language understanding, sentiment analysis, and competitive intelligence.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Looker</h3>
+                    <p>Powers embedded dashboards and reporting for clients, providing customizable visualizations of brand authority and performance.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <i class="fas fa-server"></i>
+                    <h3>Cloud Run & Kubernetes</h3>
+                    <p>Ensures elastic and reliable deployment of Bluefish's microservices architecture, supporting global enterprise clients.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Command Center</h3>
+                    <p>Maintains enterprise-grade security, compliance, and data governance, meeting Fortune 500 requirements for data protection.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Google Cloud Infrastructure</h3>
+                    <p>Provides the foundation for Bluefish's scalable architecture, ensuring high availability and performance for global clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">AI Marketing Platform Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-eye"></i>
+                    <h3>AI Monitoring</h3>
+                    <p>Real-time visibility into brand reputation across AI-native experiences.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Performance Analytics</h3>
+                    <p>Track and measure brand performance across AI-driven search and commerce.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Audience Profiling</h3>
+                    <p>Deep insights into audience segments and behavior across AI platforms.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Content Optimization</h3>
+                    <p>AI-powered recommendations to enhance brand visibility in AI channels.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Enterprise Security</h3>
+                    <p>Built with Fortune 500 security standards and compliance requirements.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-random"></i>
+                    <h3>Competitive Intelligence</h3>
+                    <p>Monitor and analyze competitor performance across AI ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">About Bluefish</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p class="lead">Bluefish is the leading AI marketing platform designed for enterprise brands, trusted by the Fortune 500.</p>
+                
+                <p>The platform provides deep visibility and influence over how AI platforms perceive and present brands, going beyond superficial metrics to offer actionable insights, competitive intelligence, and brand reputation management in real time.</p>
+                
+                <p>With tools for AI monitoring, audience profiling, content optimization, and enterprise-scale security, Bluefish helps businesses control their narrative, enhance visibility, and drive measurable impact across all major AI channels.</p>
+                
+                <p style="margin-top: 2rem;"><strong>Headquarters:</strong> United States</p>
+                <p><strong>Website:</strong> <a href="https://bluefishai.us" target="_blank">https://bluefishai.us</a></p>
+                <p><strong>Email:</strong> <a href="mailto:alex@bluefishai.us">alex@bluefishai.us</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Experience the Enterprise Marketing Suite for the Generative Internet</h2>
+            <p style="max-width: 700px; margin: 0 auto 2rem;">See why Bluefish is the AI marketing platform of choice for the Fortune 500.</p>
+            <a href="mailto:alex@bluefishai.us?subject=Bluefish Demo Request" class="cta-button">Request a Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Bluefish</h4>
+                    <p>The leading AI marketing platform for enterprise brands, built on Google Cloud.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#integration">Google Cloud Integration</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Request Demo</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://bluefishai.us" target="_blank">Website</a></li>
+                        <li><a href="mailto:alex@bluefishai.us">Email</a></li>
+                        <li><a href="#contact">Sales Inquiry</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <ul class="footer-links">
+                        <li><a href="#integration">Google Cloud</a></li>
+                        <li><a href="#integration">BigQuery</a></li>
+                        <li><a href="#integration">Vertex AI</a></li>
+                        <li><a href="#integration">Looker</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Bluefish AI Marketing Platform. All rights reserved.</p>
+                <p class="small" style="margin-top: 0.5rem;">Built with enterprise-grade security on Google Cloud.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simple animation for integration cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe integration cards
+        document.querySelectorAll('.integration-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
